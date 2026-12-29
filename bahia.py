@@ -111,7 +111,7 @@ def reporte(db, archivo):
     if filas:
         grafica = BarChart()
         grafica.title = "Unidades disponibles frente al mínimo"
-        grafica.add_data(Reference(resumen, min_col=3, max_col=4, max_row=len(filas)+1),
+        grafica.add_data(Reference(resumen, min_row=1, min_col=3, max_col=4, max_row=len(filas)+1),
                          titles_from_data=True)
         grafica.set_categories(Reference(resumen, min_col=1, min_row=2, max_row=len(filas)+1))
         resumen.add_chart(grafica, "F2")
