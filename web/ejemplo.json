@@ -1,0 +1,98 @@
+[
+  {
+    "sku": "CAF-01",
+    "tipo": "alta",
+    "nombre": "Café de olla · 250 g",
+    "minimo": 5
+  },
+  {
+    "sku": "CAF-01",
+    "tipo": "entrada",
+    "cantidad": 16
+  },
+  {
+    "sku": "CAF-01",
+    "tipo": "salida",
+    "cantidad": 8
+  },
+  {
+    "sku": "CAF-02",
+    "tipo": "alta",
+    "nombre": "Tueste medio · 500 g",
+    "minimo": 6
+  },
+  {
+    "sku": "CAF-02",
+    "tipo": "entrada",
+    "cantidad": 22
+  },
+  {
+    "sku": "CAF-02",
+    "tipo": "salida",
+    "cantidad": 5
+  },
+  {
+    "sku": "FIL-01",
+    "tipo": "alta",
+    "nombre": "Filtros de papel · 40 pzas",
+    "minimo": 4
+  },
+  {
+    "sku": "FIL-01",
+    "tipo": "entrada",
+    "cantidad": 10
+  },
+  {
+    "sku": "FIL-01",
+    "tipo": "salida",
+    "cantidad": 7
+  },
+  {
+    "sku": "TAZ-01",
+    "tipo": "alta",
+    "nombre": "Taza de cerámica",
+    "minimo": 3
+  },
+  {
+    "sku": "TAZ-01",
+    "tipo": "entrada",
+    "cantidad": 12
+  },
+  {
+    "sku": "TAZ-01",
+    "tipo": "salida",
+    "cantidad": 9
+  },
+  {
+    "sku": "TE-01",
+    "tipo": "alta",
+    "nombre": "Té de jazmín · 20 sobres",
+    "minimo": 4
+  },
+  {
+    "sku": "TE-01",
+    "tipo": "entrada",
+    "cantidad": 18
+  },
+  {
+    "sku": "TE-01",
+    "tipo": "salida",
+    "cantidad": 7
+  },
+  {
+    "sku": "MOL-01",
+    "tipo": "alta",
+    "nombre": "Molino de mano",
+    "minimo": 2
+  },
+  {
+    "sku": "MOL-01",
+    "tipo": "entrada",
+    "cantidad": 6
+  },
+  {
+    "sku": "MOL-01",
+    "tipo": "salida",
+    "cantidad": 2
+  }
+]
