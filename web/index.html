@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario Bahía · Tienda de café</title>
+<link rel="stylesheet" href="bahia.css">
+<header><div class="top"><a href="https://caillou77.github.io/CAILLOU77/">← Brandon León</a>
+<a href="https://github.com/CAILLOU77/inventario-bahia">Python y Excel ↗</a></div>
+<div class="hero"><div><small>ENSENADA &nbsp; / &nbsp; TIENDA DE CAFÉ</small>
+<h1>Inventario <i>Bahía</i></h1>
+<p>Datos ficticios · Los cambios duran hasta recargar la página.</p></div>
+<svg viewBox="0 0 270 126" aria-hidden="true"><circle cx="176" cy="63" r="60" fill="#ff875e"/>
+<path fill="#2e8390" d="M0 79Q45 64 130 80T270 74V126H0"/>
+<path fill="#0e3045" d="M0 106Q65 85 130 99T270 93V126H0"/>
+<path fill="none" stroke="#fce1a9" stroke-width="7" d="M142 57C187 38 178 89 146 84"/>
+<path fill="#ffe4b6" d="M42 45H151Q150 104 96 104T42 45"/>
+<ellipse cx="96" cy="45" rx="55" ry="10" fill="#fff6de"/><ellipse cx="96" cy="46" rx="49" ry="7" fill="#593427"/>
+<path stroke="#ffe4b6" stroke-width="3" fill="none" d="M84 30q10-6 1-13t1-14M101 27q8-4 1-10t2-14M39 106H158M200 87h45M7 87h25"/></svg></div></header>
+<main>
+<div id="totales"></div>
+<div class="grid">
+<section><div class="top"><h2>Productos</h2><button id="nuevo">+ Nuevo</button></div>
+<div class="top"><input aria-label="Buscar" placeholder="Buscar por nombre o código" id="buscar" type="search"><label><input type="checkbox" id="bajo"> Por reponer</label></div>
+<div id="lista"></div>
+<p>El aviso se activa al llegar al mínimo. Toca un producto para registrar un movimiento.</p></section>
+<aside>
+<section class="panel"><h2>Registrar movimiento</h2>
+<form id="mov">
+<label>Producto<select id="sku"></select></label>
+<div class="top"><label>Tipo<select id="tipo"><option value="salida">Salida</option><option value="entrada">Entrada</option></select></label>
+<label>Unidades<input type="number" required min="1" max="999999" value="3" id="cantidad"></label></div>
+<p id="previo"></p><button class="accion">Registrar</button></form>
+<div role="status" id="aviso"></div></section>
+<section><h2>Flujo de unidades</h2><div id="barras"></div>
+<details><summary>Historial completo</summary><ol reversed id="historial"></ol></details></section></aside>
+</div>
+<footer><div><b>Lleva este corte a Excel</b><p>Descarga el historial JSON e impórtalo en Python con <a href="https://github.com/CAILLOU77/inventario-bahia#excel">estos pasos</a>. Incluye todos los productos.</p></div>
+<button id="exportar">Descargar JSON ↓</button></footer>
+</main>
+<dialog><form id="crear"><h2>Nuevo producto</h2>
+<label>Código<input required id="codigo" maxlength="16" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]{0,15}" placeholder="CAF-03"></label>
+<label>Nombre<input required id="nombre" maxlength="60"></label>
+<label>Stock mínimo<input required type="number" min="0" max="999999" id="minimo" value="2"></label>
+<p id="error" role="alert"></p><div class="top"><button type="button" id="cerrar">Cancelar</button><button class="accion">Guardar</button></div></form></dialog>
+<script src="bahia.js"></script>
+</html>

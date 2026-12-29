@@ -19,3 +19,11 @@ jobs:
         with:
           name: corte-de-ejemplo
           path: corte.xlsx
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python prueba_web.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-inventario
+          path: vista.jpg
