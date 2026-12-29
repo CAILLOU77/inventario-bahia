@@ -1,3 +1,5 @@
+[![Inventario Bahía · Bolsas de café · mínimo 5](portada.svg)](https://caillou77.github.io/CAILLOU77/bahia/)
+
 # Inventario Bahía
 
 [![Pruebas de inventario](https://github.com/CAILLOU77/inventario-bahia/actions/workflows/pruebas.yml/badge.svg)](https://github.com/CAILLOU77/inventario-bahia/actions/workflows/pruebas.yml)
