@@ -91,10 +91,11 @@ def reporte(db, archivo):
     def hoja(titulo, columnas, datos):
         ws = libro.create_sheet(titulo)
         ws.append(columnas)
-        for fila in datos:
-            ws.append(fila)
-            for celda in ws[ws.max_row]:
-                if isinstance(celda.value, str):
+        # Numerar desde la segunda fila evita recorrer el historial para calcular max_row.
+        for i, fila in enumerate(datos, start=2):
+            for j, valor in enumerate(fila, start=1):
+                celda = ws.cell(row=i, column=j, value=valor)
+                if isinstance(valor, str):
                     celda.data_type = "s"
         for celda in ws[1]:
             celda.font = Font(color="FFF4D8", bold=True)
