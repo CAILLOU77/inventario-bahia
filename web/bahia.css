@@ -21,6 +21,7 @@ dialog::backdrop{background:#102737a8}
 button,input,select{background:#fffaf0;font:inherit;color:inherit;min-width:0;border:1px solid #ae9982;padding:10px;border-radius:5px}
 button,summary{cursor:pointer;font-weight:600}
 button:hover{background:#ffebc9}
+button:disabled{cursor:not-allowed;opacity:.55}
 .accion{background:#10535e;color:white;border:0;width:100%}
 .accion:hover{background:#0e3045}
 label,summary{font-size:14px;font-weight:600;display:block;margin:10px 0}

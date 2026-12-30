@@ -4,6 +4,9 @@ const productos = new Map();
 const historial = [];
 
 function registrar(op) {
+  if (op.tipo !== 'alta' && (!Number.isInteger(op.cantidad) || op.cantidad < 1)) {
+    throw Error('Las unidades deben ser un entero mayor que cero.');
+  }
   if (op.tipo === 'alta') {
     if (productos.has(op.sku)) throw Error('El código ya está en uso.');
     productos.set(op.sku, {...op, unidades: 0});
@@ -25,10 +28,13 @@ function nodo(tipo, texto) {
 
 function previo() {
   const p = productos.get(el('sku').value);
+  const cantidad = el('cantidad');
+  const n = cantidad.valueAsNumber;
+  const valido = cantidad.validity.valid && Number.isInteger(n) && n > 0;
+  el('mov').querySelector('button').disabled = !valido;
   if (!p) return;
-  const n = el('cantidad').valueAsNumber;
   const final = p.unidades + (el('tipo').value === 'entrada' ? n : -n);
-  el('previo').textContent = !el('cantidad').validity.valid ? 'Elige una cantidad entera.'
+  el('previo').textContent = !valido ? 'Elige una cantidad entera.'
     : final < 0 ? 'Solo hay ' + p.unidades + ' disponibles.'
     : p.unidades + ' disponibles → ' + final + ' al terminar' + (final <= p.minimo ? ' · Reponer' : '');
 }
