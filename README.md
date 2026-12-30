@@ -9,6 +9,10 @@ Queda una bolsa de café y dos personas intentan venderla. Si ambas leen el sald
 
 ![Captura de la tienda de café con 46 unidades y dos productos por reponer](vista.jpg)
 
+## Qué pasa si se intenta retirar 1.5 bolsas
+
+Recorre el caso de entrada inválida en [prueba_web.py](prueba_web.py): `python prueba_web.py`. El formulario desactiva **Registrar** para cantidades decimales o no positivas y `bahia.js` vuelve a validar el entero antes de guardar; así un clic no puede convertir el saldo en `NaN`.
+
 ## Pruébalo en un minuto
 
 1. En la demo, pulsa **Registrar**. El café de olla pasa de ocho a cinco bolsas. Es justo el mínimo y aparece la alerta.

@@ -22,6 +22,10 @@ def recorrido(pagina, url, ancho):
     assert pagina.locator("#totales b").all_text_contents() == ["6", "46", "2"]
     if ancho == 1200:
         pagina.screenshot(path="vista.jpg", quality=83)
+    pagina.fill("#cantidad", "1.5")
+    assert pagina.locator("#mov button").is_disabled()
+    pagina.fill("#cantidad", "3")
+    assert not pagina.locator("#mov button").is_disabled()
     pagina.click("#mov button")
     assert pagina.locator("#totales b").all_text_contents() == ["6", "43", "3"]
     pagina.fill("#cantidad", "6")
