@@ -76,5 +76,6 @@ class TestBahia(unittest.TestCase):
             reporte(self.db, path)
 
     def test_corte(self):
-        registrar(self.db, json.loads(Path("web/ejemplo.json").read_text(encoding="utf8")))
+        ejemplo = Path(__file__).resolve().parent / "web" / "ejemplo.json"
+        registrar(self.db, json.loads(ejemplo.read_text(encoding="utf8")))
         self.assertEqual(self.db.execute("SELECT sum(unidades) FROM saldo WHERE sku!='A'").fetchone()[0], 46)
