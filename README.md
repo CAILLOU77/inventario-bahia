@@ -24,7 +24,7 @@ La tienda es ficticia. La demo funciona en memoria y se reinicia al recargar. El
 
 ## Excel
 
-Necesitas Python 3.11 o 3.12. En macOS o Linux, desde el repositorio, ejecuta
+Para reproducir el entorno de GitHub Actions usa Python 3.12. En macOS o Linux, desde el repositorio, ejecuta
 
 ```sh
 python3 -m venv .venv
@@ -65,12 +65,18 @@ En [registrar](bahia.py) la transacción comienza con `BEGIN IMMEDIATE` antes de
 
 | Riesgo | Verificación |
 | --- | --- |
-| Dos ventas de la última unidad | Dos conexiones independientes, una venta aceptada, saldo cero |
+| Dos ventas de la última unidad | Las dos cajas esperan a tener conexión. Una vende, la otra recibe un rechazo y queda una sola salida en el historial. |
+| Tres cajas y dos unidades | Se guardan dos salidas, la tercera venta se rechaza y quedan cero unidades. |
+| Movimiento sin producto | SQLite rechaza una inserción directa con un código inexistente. |
 | Error al final de un lote | Ni la primera salida ni la segunda quedan guardadas |
 | Excel interpreta un nombre como fórmula | Se vuelve a abrir el libro y se comprueba el tipo texto |
 | La descarga difiere de la pantalla | Chromium descarga el JSON, Python lo importa y comprueba las tres hojas |
 
 ```sh
+# Solo las pruebas de concurrencia
+python -m unittest -v test_bahia.TestBahia.test_dos_cajas test_bahia.TestBahia.test_tres_cajas_dos_unidades
+
+# Todas las pruebas de Python y el recorrido web
 python -m unittest -v
 pip install playwright
 playwright install chromium
