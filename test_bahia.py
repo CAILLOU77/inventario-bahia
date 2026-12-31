@@ -5,6 +5,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
+from threading import Barrier
 
 from openpyxl import load_workbook
 
@@ -51,8 +52,19 @@ class TestBahia(unittest.TestCase):
             registrar(self.db, [ALTA])
 
     def test_dos_cajas(self):
+        self.comprobar_ventas(cajas=2, unidades=1)
+
+    def test_tres_cajas_dos_unidades(self):
+        registrar(self.db, [ENTRA])
+        self.comprobar_ventas(cajas=3, unidades=2)
+
+    def comprobar_ventas(self, cajas, unidades):
+        inicio = Barrier(cajas, timeout=10)
+
         def vender(_):
             with closing(abrir(self.ruta)) as otra:
+                # Esperar con todas las conexiones abiertas y antes de bloquear la escritura.
+                inicio.wait()
                 try:
                     registrar(otra, [SALE])
                     return True
@@ -60,9 +72,20 @@ class TestBahia(unittest.TestCase):
                     self.assertIn("insuficiente", str(error))
                     return False
 
-        with ThreadPoolExecutor(2) as pool:
-            self.assertCountEqual(pool.map(vender, range(2)), [True, False])
+        with ThreadPoolExecutor(cajas) as pool:
+            ventas = list(pool.map(vender, range(cajas)))
+        self.assertEqual(ventas.count(True), unidades)
+        self.assertEqual(ventas.count(False), cajas - unidades)
         self.assertEqual(self.saldo(), 0)
+        salidas = self.db.execute(
+            "SELECT cantidad FROM movimiento WHERE sku = ? AND cantidad < 0", ("A",)
+        ).fetchall()
+        self.assertEqual(salidas, [(-1,)] * unidades)
+
+    def test_movimiento_sin_producto(self):
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.db.execute("INSERT INTO movimiento(sku, cantidad) VALUES (?, ?)", ("B", 1))
+        self.assertEqual(self.db.execute("SELECT count(*) FROM movimiento").fetchone(), (1,))
 
     def test_reporte(self):
         path = self.ruta.with_suffix(".xlsx")
